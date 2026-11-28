@@ -1,0 +1,270 @@
+🔴 PHASE 0 - PRE-PRODUCTION
+
+هدف: مشخص شدن دقیق چیزی که باید بسازیم، قبل از ورود جدی به Unreal.
+
+0.1 تعریف بازی
+ مشخص کردن Genre نهایی
+ مشخص کردن Target Playtime
+ تعیین Timer = 10 دقیقه
+ تعریف Win Condition
+ تعریف Lose Condition
+ تعریف Restart Flow
+ تعریف Core Gameplay Loop
+ تعریف Player Goal
+ تعریف شروع و پایان بازی
+0.2 طراحی Mission Flow
+ تعیین ترتیب Missionها
+ طراحی Mission 1: Power
+ طراحی Mission 2: Fuel
+ طراحی Mission 3: Rocket Repair
+ طراحی Mission 4: Control
+ طراحی Mission 5: Launch
+ مشخص کردن وابستگی Missionها
+ مشخص کردن Lock/Unlock درها
+ مشخص کردن مسیر اصلی
+ مشخص کردن Shortcutها
+0.3 طراحی Puzzleها
+
+برای هر Mission:
+
+ مشخص کردن Objective
+ مشخص کردن Step 1
+ مشخص کردن Step 2
+ مشخص کردن Step 3
+ مشخص کردن Step 4
+ مشخص کردن شرط موفقیت
+ مشخص کردن حالت اشتباه
+ مشخص کردن جریمه زمانی
+ مشخص کردن Feedback
+ مشخص کردن زمان تقریبی حل
+0.4 طراحی Interaction
+ Crosshair
+ Line Trace
+ Interaction Key = E
+ طراحی Interface تعامل
+ تعریف Interactable Object
+ تعریف Interaction Prompt
+ طراحی Feedback تعامل
+ طراحی سیستم Highlight
+ تعیین رفتار اشیای غیرقابل تعامل
+0.5 طراحی Timer
+ Timer = 10:00
+ تعریف Start Timer
+ تعریف Pause
+ تعریف Time Penalty
+ تعریف Time Out
+ تعریف UI Timer
+ تعریف Warningهای زمانی
+ تعریف Restart
+🟠 PHASE 1 - PROJECT SETUP
+
+بعد از تمام شدن Phase 0:
+
+ ایجاد پروژه Unreal
+ تنظیم Project Settings
+ تنظیم Input
+ تنظیم Collision
+ ایجاد Folder Structure
+ ایجاد Naming Convention
+ تنظیم Source Control
+ ایجاد Main Map
+ ایجاد GameMode
+ ایجاد Player Character
+ ایجاد Player Controller
+ ایجاد Game Instance
+ ایجاد Game State
+🟡 PHASE 2 - CORE SYSTEMS
+Player
+ Movement
+ Camera
+ Sprint
+ Interaction Trace
+Interaction
+ I_Interactable
+ Interaction Component
+ Interaction Prompt
+ Highlight System
+Objective
+ Objective Data
+ Objective Manager
+ Objective Complete
+ Objective Fail
+ Objective Update
+Mission
+ Mission Data
+ Mission Manager
+ Mission Start
+ Mission Complete
+ Mission Unlock
+ Mission Sequence
+Timer
+ Countdown
+ Penalty
+ Warning
+ Timeout
+ Restart
+🟢 PHASE 3 - GRAYBOX LEVEL
+ ساخت کل سوله
+ ساخت ورودی
+ ساخت Power Room
+ ساخت Fuel Room
+ ساخت Rocket Area
+ ساخت Repair Room
+ ساخت Control Room
+ ساخت مسیر اصلی
+ ساخت Shortcut
+ ساخت درهای قفل
+ قرار دادن محل تعامل‌ها
+ تست Navigation بازیکن
+ تست زمان رفت‌وآمد
+🔵 PHASE 4 - MISSION IMPLEMENTATION
+Mission 1 - POWER
+ طراحی Puzzle نهایی
+ ساخت Generator
+ ساخت Fuse Panel
+ ساخت Interactionها
+ ساخت Objectiveها
+ ساخت Error State
+ ساخت Time Penalty
+ ساخت Feedback
+ ساخت Completion
+ تست
+Mission 2 - FUEL
+ طراحی Puzzle
+ ساخت Fuel System
+ ساخت Valveها
+ ساخت Pump
+ ساخت Pipe Interaction
+ ساخت Objectiveها
+ Error State
+ Time Penalty
+ Verification
+ تست
+Mission 3 - ROCKET REPAIR
+ طراحی Puzzle
+ تشخیص قطعه خراب
+ پیدا کردن قطعه جایگزین
+ Remove Component
+ Install Component
+ Connect
+ Diagnostic
+ Feedback
+ تست
+Mission 4 - CONTROL
+ طراحی Puzzle
+ ساخت Console
+ ساخت Configuration
+ ساخت Verification
+ Error State
+ Time Penalty
+ UI
+ تست
+Mission 5 - LAUNCH
+ Final Check
+ Arm Rocket
+ Safety Check
+ Launch Sequence
+ Countdown
+ Launch VFX
+ Launch Audio
+ پایان مرحله
+ تست
+🟣 PHASE 5 - UI / UX
+ Crosshair
+ Interaction Prompt
+ Timer UI
+ Objective UI
+ Mission Status
+ Tablet
+ Warning UI
+ Error UI
+ Success UI
+ Pause Menu
+ Restart UI
+ Final Result
+🟤 PHASE 6 - ENVIRONMENT / ASSETS
+Environment
+ کف
+ دیوار
+ سقف
+ درها
+ چراغ‌ها
+ پنجره‌ها
+ لوله‌ها
+ کابل‌ها
+Props
+ میز
+ صندلی
+ جعبه
+ ابزار
+ قفسه
+ کامپیوتر
+ مانیتور
+ تجهیزات صنعتی
+ Generator
+ Fuel Equipment
+Rocket
+ Rocket Body
+ Panels
+ Components
+ Pipes
+ Control Components
+ Launch Platform
+⚪ PHASE 7 - AUDIO / VFX
+ Footsteps
+ Ambient
+ Generator Sound
+ Electrical Sounds
+ Valve Sounds
+ Fuel Pump
+ Metal Sounds
+ UI Sounds
+ Error Sounds
+ Success Sounds
+ Rocket Sounds
+ Explosion
+ Launch
+ Smoke
+ Sparks
+ Steam
+ Emergency Lights
+🔥 PHASE 8 - POLISH
+ Lighting
+ Lumen Optimization
+ Nanite Optimization
+ Materials
+ Decals
+ VFX
+ Camera Shake
+ Animation Polish
+ Audio Mixing
+ UI Polish
+ Environmental Storytelling
+ Performance Optimization
+🧪 PHASE 9 - QA
+ Full Playthrough
+ Mission 1 Test
+ Mission 2 Test
+ Mission 3 Test
+ Mission 4 Test
+ Mission 5 Test
+ Timer Test
+ Restart Test
+ Soft Lock Test
+ Door Test
+ Interaction Test
+ UI Test
+ Audio Test
+ Collision Test
+ Performance Test
+ Packaging Test
+🚀 PHASE 10 - FINAL BUILD
+ Clean Project
+ Remove unused Assets
+ Fix Warnings
+ Final Optimization
+ Final Playthrough
+ Build Windows
+ Test Packaged Build
+ Final Version
+ Backup

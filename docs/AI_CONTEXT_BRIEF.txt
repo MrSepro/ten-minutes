@@ -1,0 +1,134 @@
+============================================================
+AI CONTEXT BRIEF — Rocket Launch Facility (UE 5.8, Blueprint-only)
+============================================================
+
+PROJECT
+- First-person, ~10-minute puzzle/exploration game.
+- Unreal Engine 5.8, 100% Blueprint (no C++).
+- Setting: 5-floor rocket launch facility + elevator + launch pad.
+- Player: systems engineer. Goal: complete 5 chained missions and launch the rocket.
+- Floors: F1 Power, F2 Fuel, F3 Repair, F4 Control, F5 Launch.
+- UI language: Persian / RTL (Vazirmatn).
+
+LAYERED ARCHITECTURE (bottom -> top)
+1) Data      : DataTables / Structs / Enums (all tunable values and texts)
+2) Logic     : BP_PlayerMode + MissionManager + ObjectiveManager + TimerManager,
+                BP_PuzzleLogic per floor, BP_Elevator + AC_FloorAccess
+3) Interaction: BP_Interact (Interface), BP_Interactable_Base, BP_PuzzleObject,
+                BP_InteractionComponent
+4) Presentation: WB_* widgets, M_*/MI_* materials, SM_* meshes, lights, sounds, VFX
+
+Rules: Presentation has no logic. Logic knows no mesh/sound. Data is never hard-coded
+in Blueprint graphs. One-to-many communication uses Event Dispatchers, not Tick.
+
+CORE
+- BP_PlayerMode = main GameMode (/Game/Core/BP_PlayerMode).
+- Owns 3 ActorComponents:
+  * BP_MissionManager  (/Game/Missions/Manager)
+  * BP_ObjectiveManager(/Game/Objectives/Manager)
+  * BP_TimerManager    (/Game/Timer/Manager)  <- the ONLY clock in the game
+- BeginPlay: StartTimer -> bind dispatchers -> LoadMissionData -> StartMission(M1_Power).
+- Mission completion -> AutoUnlockNextMission -> next mission starts.
+- All objectives completed -> CompleteMission -> OnMissionCompleted.
+- After M5 -> CheckWin -> LaunchRocket -> GameOver(Win).
+- Timer timeout -> FailMission.
+
+KEY DISPATCHERS
+- MissionManager: OnMissionStarted / OnMissionCompleted / OnMissionFailed / OnMissionUnlocked
+- ObjectiveManager: OnObjectiveChanged(ObjectiveID, NewState)
+- TimerManager: OnTimerTick / OnTimerWarning / OnTimerTimeout
+- Elevator: OnMoveStarted / OnArrived
+
+DATA TABLES
+- DT_Missions, DT_Objectives, DT_ObjectiveOrder (Step; equal Step = parallel)
+- DT_InteractBindings, DT_InteractText
+- F1: DT_PowerBreakers / DT_PowerPhases / DT_PowerSettings
+- F2: DT_FuelNum / DT_FuelText / DT_FuelSteps / DT_FuelSettings
+- F3: DT_RepairParts / DT_RepairSettings
+- F4: DT_ControlConsoles / DT_ControlSensors / DT_ControlSettings
+- F5: DT_LaunchSettings
+- Elevator: DT_ElevatorFloors / DT_ElevatorSettings
+- Intro: DT_IntroLines
+
+INTERACTION
+- BP_Interact: Can_Interact?() / Interact(Player) / Interact_Prompt() -> (bool, Name)
+- BP_InteractionComponent traces 200 cm on CAMERA channel, highlights, shows prompt.
+- E (IA_Interact) -> TryInteract -> Interact.
+- BP_Interactable_Base: parent of all facility interactables. Reads BindingKey from
+  DataTables. ObjectiveID=None -> feedback only; otherwise completes objective once.
+- BP_PuzzleObject: child of Base; forwards BindingKey to the floor's BP_PuzzleLogic.
+
+PUZZLES
+- One BP_PuzzleLogic actor per floor (LOGIC_F1..F5).
+- Press(Key) -> 0 ok / 1 solved / 2 wrong+penalty / 3 wrong+reset / 4 too early / 5 info.
+- F1 Power  : 6 breakers -> phases A/B/C within load limit -> MainSwitch.
+- F2 Fuel   : Purge -> Chill -> balance Ox/Fuel lines with pumps + hand valves -> Vent.
+- F3 Repair : read fault -> correct spare -> correct slot -> 5 s diagnostic.
+- F4 Control: each console has 3 readings, one bad; bypass the disagreeing sensor;
+              3 consoles -> final Approve.
+- F5 Launch : ARM -> 4 checklist lamps -> ignite inside time window -> thrust >= 95 -> Release.
+- Presentation actors poll logic: BP_PowerLights, BP_PhaseNeedle, BP_SwitchLever,
+  BP_PressureFill, BP_HandWheel, BP_RepairFx, BP_TermScreen, BP_ControlFx, BP_LaunchFx.
+
+ELEVATOR
+- BP_Elevator cabin + AC_FloorAccess + BP_ElevatorButton + BP_ElevatorDoor.
+- RequestFloor -> 0 started / 1 here / 2 locked / 3 queue full.
+- Floors unlock by completing previous mission. No power (M1 incomplete) = doors stay closed.
+- Up-only rule. Queue max 3. Player rides the cabin (movement base), no teleport.
+- WBP_ElevatorDisplay on cabin screen: UpdateDisplay(Current, Target, Moving).
+
+UI
+- WB_MainMenu (3D night scene), WB_PauseMenu, WB_FinalResult, WB_Settings
+- WP_Settings_Controls / Graphics / Sound
+- WB_Tablet (main in-game UI: active mission, mission list, objectives, map, timer)
+- WB_MissionItem, WB_ObjectiveItem, WBP_MapDisplay, WBP_MapMarker
+- WB_Notification + Container, WB_Intro, WB_PlayerHud, WP_Interaction, WB_InteractDot
+- WBP_ElevatorDisplay
+
+LEVEL FLOW
+L_MainMenu (BP_GameMode_Menu) -> WB_Intro -> L_LaunchFacility (BP_PlayerMode)
+-> Pause -> WB_PauseMenu -> L_MainMenu
+-> Win/Lose/Timeout -> WB_FinalResult -> Restart or MainMenu
+
+PLAYER / INPUT
+- BP_Player, BP_PlayerController, BP_CheatManager, ABP_Player.
+- IMC_Default + IA_Move/Look/Jump/Sprint/Crouch/Zoom/Interact/Inspect/Flashlight/Tablet/Pause.
+- BP_Player API: ShowInfo/Warning/Error/Success, ShowNotification, ShowFinalResult,
+  ResetAllGameData, OpenTablet/CloseTablet.
+
+ROCKET
+- BP_PlayerMode.LaunchRocket -> pause timer -> BP_LaunchSequence.StartLaunch
+  (flame, shake, lift, sound) -> Delay -> GameOver(Win).
+- ROCKET_Root TargetPoint with tag ROCKET_Root; 15 rocket meshes attached.
+
+FOLDERS
+/Game/{Core, Missions, Objectives, Timer, Interaction, Elevator, Puzzles, UI,
+       Rocket, Props, Input, Maps, Mesh, Material, Audio, VFX, Fab}
+
+NAMING
+BP_ Blueprint, WB_/WP_/WBP_ Widget, DT_ DataTable, DA_ DataAsset, AC_ Component,
+E_ Enum, S_ Struct, M_/MI_ Material, SM_ Mesh, SW_ Sound, T_ Texture,
+INT_ interactable level actor, TXT_ text marker, LF_ light, LOGIC_ puzzle logic,
+FX_ effect actor.
+
+IMPORTANT RULES
+- Blueprint-only; do not touch BP_Player / BP_InteractionComponent / structs / enums
+  without an explicit task.
+- TimerManager is the only time source.
+- Bind dispatchers before broadcasting.
+- UI updates via dispatchers, not Tick.
+- Every new objective needs a row in DT_ObjectiveOrder.
+- Legacy assets (old Doors, Puzzles/Fuel, Puzzles/Power, Puzzles/Timer, BP_CCTV,
+  BP_Player1, WB_SmartTablet) must be checked before editing.
+
+STATUS
+- Mission/Objective/Timer: built, PIE-verified.
+- Interaction + DataTables: built, PIE-verified.
+- Puzzles F1..F5: built, full journey 19/19 PIE-verified.
+- Elevator E1..E8: built, PIE-verified.
+- Menus/Settings/Tablet/Result UI: built, mostly PIE-verified.
+- Intro + rocket launch sequence: built, PIE-measured.
+- Audio: source library ready, not fully imported.
+- Visual polish/VFX: in progress.
+
+Full details: Documents/PROJECT_ARCHITECTURE_FOR_AI.md

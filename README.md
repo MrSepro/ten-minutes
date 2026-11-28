@@ -10,8 +10,10 @@ A short first-person game in **Unreal Engine 5.8**: you are the technician of a 
 
 | پلتفرم | فایل |
 | --- | --- |
-| Windows (x64) | `TEN_MINUTES_v*_Windows.zip` — پس از استخراج، `FirstPersonMovementTempl.exe` را اجرا کنید |
-| Android (arm64) | `TEN_MINUTES_v*.apk` — نصب روی گوشی/تبلت اندروید ۸ به بالا |
+| Windows (x64) | `TEN_MINUTES_v1.0.0_Windows.zip` — پس از استخراج، `RocketLaunchFacility.exe` را اجرا کنید |
+| Android (arm64) | `TEN_MINUTES_v1.0.0_Android_arm64.apk` — نصب روی گوشی/تبلت اندروید ۸ به بالا |
+
+مجموع چک‌سام فایل‌ها در `SHA256SUMS.txt` (هم در همین مخزن و هم پیوست ریلیز) موجود است.
 
 ## گیم‌پلی
 
@@ -29,28 +31,29 @@ A short first-person game in **Unreal Engine 5.8**: you are the technician of a 
 - **دسکتاپ:** `WASD` حرکت، ماوس نگاه، `E` تعامل، `Shift` دویدن (بسته به تنظیمات ورودی پروژه).
 - **موبایل:** `WB_TouchHUD` — نیمهٔ چپ صفحه شاسی حرکت، نیمهٔ راست نگاه، دکمه‌های تعامل/استپ روی HUD.
 
-## ساختار پروژه
+## ساختار مخزن
 
 ```
-Content/            # مپ‌ها، Blueprintها، UI، صدا، متریال (تمام دارایی بازی)
-Config/             # تنظیمات پروژه و ورودی
-Documents/          # مستندات تولید: طراحی مرحله‌ها، روایت، QA، راهنمای بیلد
-.ai/                # نقشهٔ پروژه و قواعد کاری برای دستیار هوش مصنوعی
-Source_Audio/       # فایل‌های صوتی خام (VO/SFX)
-Plugins/            # پلاگین‌های متنی پروژه
-FirstPersonMovementTempl.uproject
+README.md              # همین فایل
+SHA256SUMS.txt         # چک‌سام فایل‌های ریلیز
+docs/00_INDEX.md       # فهرست مستندات تولید
+ docs/Core/            # معماری، GameMode، لایه‌ها
+docs/PHASE */          # مستندات مرحله‌به‌مرحلهٔ تولید
+docs/README_WALKTHROUGH_FA.md   # راهنمای گام‌به‌گام بازی
+docs/ANSWERS_FA.md     # پاسخ معماها و مسیر مأموریت‌ها (اسپویل)
+docs/RELEASE_NOTES_v1.0.0.md    # یادداشت انتشار
 ```
 
-خروجی‌های بیلد (`Build/`, `Binaries/`, `Intermediate/`, `Saved/`) در مخزن نگه‌داری نمی‌شوند؛ نسخه‌های نهایی فقط در Releases منتشر می‌شوند.
+این مخزن **فقط مستندات و خروجی‌های منتشرشده** را نگه می‌دارد. سورس پروژهٔ آنریل و پوشه‌های بیلد (`Build/`, `Binaries/`, `Content/`, `Intermediate/`, `Saved/`) به‌دلیل حجم، در گیت نگه‌داری نمی‌شوند و فایل‌های اجرایی فقط به‌صورت پیوست Releases منتشر می‌شوند.
 
-## اجرا در ادیتور
+## ساخت / Build
 
-1. Unreal Engine **5.8** را نصب کنید.
-2. `FirstPersonMovementTempl.uproject` را باز کنید (در صورت نیاز Build Modules را بزنید).
-3. مپ اصلی: `Content/Maps/L_LaunchFacility`.
+- ویندوز: بیلد Shipping با UE 5.8 و پکیج‌کردن پروژه؛ خروجی زیپ‌شده در Releases.
+- اندروید: بیلد Shipping arm64 (ASTC) و امضا؛ خروجی APK در Releases.
+- جزئیات کامل مراحل بیلد در `docs/PHASE 10 - FINAL BUILD/01_Build_and_Release.md`.
 
 ## مستندات
 
-- `README_WALKTHROUGH_FA.md` — راهنمای گام‌به‌گام بازی.
-- `ANSWERS_FA.md` — پاسخ معماها/مسیر مأموریت‌ها (اسپویل).
-- `Documents/00_INDEX.md` — فهرست کامل مستندات تولید.
+- `docs/00_INDEX.md` — فهرست کامل مستندات تولید.
+- `docs/README_WALKTHROUGH_FA.md` — راهنمای بازی.
+- `docs/ANSWERS_FA.md` — پاسخ معماها (اسپویل).

@@ -1,0 +1,511 @@
+============================================================
+PROJECT STRUCTURE — FirstPersonMovementTempl 5.8
+EXCLUDING: Content/
+NAMES ONLY — no file contents
+Generated: 2026-11-16
+============================================================
+
+NOTE
+- Content/ is intentionally excluded.
+- Folders marked [GENERATED] or [VENDOR] are summarized by count,
+  because they contain thousands of auto-created files.
+- Everything else is listed by name.
+
+============================================================
+ROOT FILES
+============================================================
+.gitignore
+.vsconfig
+.zcodeignore
+Automation_FirstPersonMovementTempl.sln
+Automation_FirstPersonMovementTempl.slnx
+FirstPersonMovementTempl.png
+FirstPersonMovementTempl.sln
+FirstPersonMovementTempl.slnx
+FirstPersonMovementTempl.uproject
+FirstPersonMovementTempl.uproject.bak_before_package
+HANDOFF.md
+package-lock.json
+package.json
+PROJECT.md
+PROJECT_STATE.json
+TaskNow.txt
+ue-mcp-plan.txt
+ue-mcp.yml
+
+============================================================
+ROOT DIRECTORIES
+============================================================
+.ai/
+.ue-mcp/
+.vs/                  [GENERATED — Visual Studio]
+.zcode/
+Binaries/             [GENERATED — compiled binaries]
+Build/                [GENERATED — packaged builds]
+Config/
+Content/              [EXCLUDED]
+DerivedDataCache/     [GENERATED — DDC cache]
+Documents/
+Intermediate/         [GENERATED — build intermediates]
+node_modules/         [VENDOR — Node.js packages]
+Plugins/
+Saved/                [GENERATED — logs, autosaves, caches]
+Source_Audio/
+Source_disabled/
+tools/
+
+============================================================
+.ai/  — AI context, rules, systems, tools
+============================================================
+.ai/
+├── README.md
+├── RULES.md
+├── WORKFLOW.md
+├── DECISIONS.md
+├── LEARNINGS.md
+├── PROJECT_MAP.md
+├── TASKS.md
+├── HANDOFF_NEXT_CHAT.md
+├── HANDOFF_NEXT_CHAT_2.md
+├── HANDOFF_NEXT_CHAT_3.md
+├── HANDOFF_PHONE_PROMPT.md
+├── SESSION/
+│   └── state.json
+├── SYSTEMS/
+│   ├── audio.md
+│   ├── audio_missing_list.md
+│   ├── elevator.md
+│   ├── elevator_arch.md
+│   ├── elevator_geometry.md
+│   ├── facility_level.md
+│   ├── interactions.md
+│   ├── missions.md
+│   ├── puzzles.md
+│   ├── story_base.md
+│   ├── tools.md
+│   └── ui_menus.md
+├── SKILLS/
+│   ├── 01_write_graph_dsl.md
+│   ├── 02_widget_button_onclicked.md
+│   ├── 03_bind_manager_dispatchers.md
+│   ├── 04_Notification_System.md
+│   ├── 05_FinalResult_Widget.md
+│   └── 06_Widget_Theme_Style.md
+├── EXAMPLES/
+│   ├── event_Construct_bind_managers.dsl
+│   ├── event_Construct_FinalResult.dsl
+│   ├── fn_InitializeMap.dsl
+│   ├── fn_RefreshMissionDisplay.dsl
+│   ├── fn_ResetAllGameData.dsl
+│   ├── fn_ShowFinalResult.dsl
+│   ├── fn_UpdateMarker.dsl
+│   └── widget_empty_eventgraph.dsl
+├── TASKS/
+│   ├── 2026-11-01_polish_backlog.md
+│   ├── master_polish_backlog.md
+│   └── archive/
+│       ├── 2026-09-20_T001_tablet_ui_checklist.md
+│       ├── 2026-09-23_objectives_tab.md
+│       ├── 2026-09-23_tablet_tasks.md
+│       ├── 2026-09-24_system_graph_doc.md
+│       └── snapshots/
+│           ├── manager_eventgraph.json
+│           ├── playermode_eventgraph.json
+│           ├── refresh_mission_display.json
+│           └── tablet_eventgraph.json
+├── archive/
+│   ├── CONTEXT.md
+│   ├── current.md
+│   ├── elevator_E3_plan.md
+│   ├── P2_fuel_plan.md
+│   ├── PROGRESS.md
+│   └── puzzles_plan.md
+├── TOOLS/              [~341 files — Python/shell automation]
+│   ├── .asset_cache.json
+│   ├── __pycache__/
+│   ├── archive/
+│   ├── audit_project.py
+│   ├── bp_inspect.py
+│   ├── bp_layout.py
+│   ├── bpx.py
+│   ├── build_menu_scene.py
+│   ├── check_all.sh
+│   ├── dsl.py
+│   ├── gen_inventory.py
+│   ├── imp_f1.py ... imp_f5.py
+│   ├── journey.py
+│   ├── journey_real.py
+│   ├── map_check.py
+│   ├── mcp1.py
+│   ├── mcp_batch.py
+│   ├── menu_ui_v2.py
+│   ├── merge_map.py
+│   ├── music_probe.py
+│   ├── pie_*.py
+│   ├── place_f*.py
+│   ├── run_*.sh
+│   ├── ue_py.py
+│   └── ... (many one-off fix/probe scripts)
+├── WORK/               [~263 files — scratch/work scripts]
+│   ├── __pycache__/
+│   ├── f2s_defs.py
+│   ├── f3s_defs.py
+│   ├── f4s_defs.py
+│   ├── f5s_defs.py
+│   ├── signs_paint.py
+│   ├── intro_*.py
+│   ├── launch_*.py
+│   ├── fx*.py
+│   └── ... (one-off build/experiment scripts)
+└── _generated/         [~342 files — probe JSON, screenshots, WAV]
+    ├── audit.json
+    ├── inventory.json
+    ├── journey.json
+    ├── menu_probe.json
+    ├── p1_probe_*.json
+    ├── p2_probe_*.json
+    ├── p3_probe_*.json
+    ├── p4_probe_*.json
+    ├── p5_probe_*.json
+    ├── shot_*.png
+    ├── sfx_*.wav
+    └── ... (probe outputs)
+
+============================================================
+.ue-mcp/  — UE MCP skill files
+============================================================
+.ue-mcp/
+└── skills/
+    └── ue-mcp-blueprint/
+        ├── SKILL.md
+        └── references/
+            ├── dsl-grammar.md
+            └── tool-reference.md
+
+============================================================
+.zcode/  — ZCode skill files
+============================================================
+.zcode/
+└── skills/
+    └── ue-mcp-blueprint/
+        ├── SKILL.md
+        └── references/
+            ├── dsl-grammar.md
+            └── tool-reference.md
+
+============================================================
+Config/  — project configuration
+============================================================
+Config/
+├── Layouts/            (empty)
+├── DefaultEditor.ini
+├── DefaultEditorPerProjectUserSettings.ini
+├── DefaultEngine.ini
+├── DefaultEngine.ini.pre_lightweight_20261011_210806.bak
+├── DefaultGame.ini
+└── DefaultInput.ini
+
+============================================================
+Documents/  — design & architecture docs
+============================================================
+Documents/
+├── 00_INDEX.md
+├── AI_CONTEXT_BRIEF.txt
+├── PROJECT_ARCHITECTURE_FOR_AI.md
+├── PROJECT_STRUCTURE_NO_CONTENT.txt
+├── TaskList Project.txt
+├── Core/
+│   ├── 01_GameModeSystem.md
+│   └── 02_Architecture_Layers.md
+├── PHASE 0 - PRE-PRODUCTION/        (empty)
+├── PHASE 1 - PROJECT SETUP/         (empty)
+├── PHASE 2 - CORE SYSTEMS/
+│   ├── 00_Overview.md
+│   ├── 01_PauseSystem.md
+│   ├── 02_StartMenuSystem.md
+│   ├── 03_SettingsSystem.md
+│   ├── 04_NotificationSystem.md
+│   ├── 05_InteractionSystem.md
+│   ├── 06_ObjectiveSystem.md
+│   ├── 07_MissionSystem.md
+│   ├── 08_TimerSystem.md
+│   ├── 09_GameResetSystem.md
+│   ├── 10_TimerUnification_and_GameOver.md
+│   └── 11_InteractableBase_and_Bindings.md
+├── PHASE 3 - GRAYBOX LEVEL/
+│   ├── 00_Overview.md
+│   ├── 01_Blender_To_UE.md
+│   ├── 02_Folder_Structure.md
+│   ├── 03_Empty_List.md
+│   ├── 04_BP_List.md
+│   ├── 05_Missions.md
+│   ├── 06_Coordinates.md
+│   ├── 07_UE_Status.md
+│   └── Rooms/
+│       ├── Elevator.md
+│       ├── F1_Power.md
+│       ├── F2_Fuel.md
+│       ├── F3_Repair.md
+│       ├── F4_Control.md
+│       └── F5_Launch.md
+├── PHASE 4 - MISSION IMPLEMENTATION/
+│   ├── 00_Roadmap.md
+│   ├── 01_G1_W1_Interaction_and_Launch.md
+│   ├── 02_P2_Fuel_Puzzle.md
+│   ├── 03_P1_Power_Puzzle.md
+│   ├── 04_P3_Repair_Puzzle.md
+│   ├── 05_P4_Control_Puzzle.md
+│   ├── 06_P5_Launch_Puzzle.md
+│   ├── 07_Full_Journey_Test.md
+│   └── 08_Bug_and_Idea_List.md
+├── PHASE 5 - UI-UX/
+│   ├── 00_Overview.md
+│   ├── 01_PauseMenu_UI.md
+│   ├── 02_StartMenu_UI.md
+│   ├── 03_Settings_UI.md
+│   ├── 04_Notification_UI.md
+│   └── 05_FinalResult_UI.md
+├── PHASE 6 - ENVIRONMENT-ASSETS/    (empty)
+├── PHASE 7 - AUDIO-VFX/             (empty)
+├── PHASE 8 - POLISH/                (empty)
+├── PHASE 9 - QA/                    (empty)
+└── PHASE 10 - FINAL BUILD/          (empty)
+
+============================================================
+Plugins/
+============================================================
+Plugins/
+├── BlueprintAutoLayout/
+│   ├── BlueprintAutoLayout.uplugin
+│   └── Content/
+│       └── Python/
+│           ├── init_unreal.py
+│           ├── run_clipboard.py
+│           └── blueprint_autolayout/
+│               ├── __init__.py
+│               ├── adapter.py
+│               ├── config.py
+│               ├── menu_integration.py
+│               ├── models.py
+│               ├── pipeline.py
+│               ├── __pycache__/
+│               ├── passes/
+│               │   ├── alignment.py
+│               │   ├── base.py
+│               │   ├── collision.py
+│               │   ├── layering.py
+│               │   ├── partition.py
+│               │   └── __pycache__/
+│               └── tests/
+│                   └── test_layout.py
+└── UE_MCP_Bridge/
+    ├── UE_MCP_Bridge.uplugin
+    ├── .ue-mcp-install.json
+    ├── Resources/
+    │   ├── Play_Icon40x.png
+    │   ├── Record_Icon40x.png
+    │   └── RecordPlay_Icon40x.png
+    └── Binaries/
+        └── Win64/
+            ├── UnrealEditor.modules
+            ├── UnrealEditor-UE_MCP_Bridge.dll
+            ├── UnrealEditor-UE_MCP_Bridge.pdb
+            ├── UnrealEditor-UE_MCP_BridgeMVVM.dll
+            ├── UnrealEditor-UE_MCP_BridgeMVVM.pdb
+            ├── UnrealEditor-UE_MCP_BridgeRuntime.dll
+            ├── UnrealEditor-UE_MCP_BridgeRuntime.pdb
+            ├── UnrealEditor-UE_MCP_BridgeStatus.dll
+            └── UnrealEditor-UE_MCP_BridgeStatus.pdb
+
+============================================================
+Source_Audio/
+============================================================
+Source_Audio/
+├── SFX_RocketLaunch.wav
+└── LaunchFacility/
+    ├── SFX_Button_Click.wav
+    ├── SFX_Door_Slide.wav
+    ├── SFX_Elevator_Motor_Loop.wav
+    ├── SFX_Elevator_Ping.wav
+    └── SFX_Error_Buzz.wav
+
+============================================================
+Source_disabled/  — old C++ source (disabled)
+============================================================
+Source_disabled/
+└── FirstPersonMovementTempl/
+    ├── FirstPersonMovementTempl.Build.cs.txt
+    ├── MyGameMode.cpp
+    ├── MyGameMode.h
+    └── Mission/
+        └── Data/
+            ├── E_MissionState.h
+            └── S_MissionData.h
+
+============================================================
+tools/  — standalone helper scripts
+============================================================
+tools/
+├── bp_tool.py
+└── inspect_co.py
+
+============================================================
+Binaries/  [GENERATED]
+============================================================
+Binaries/
+└── Win64/
+    ├── FirstPersonMovementTempl.exe
+    ├── FirstPersonMovementTempl.exp
+    ├── FirstPersonMovementTempl.lib
+    ├── FirstPersonMovementTempl.pdb
+    ├── FirstPersonMovementTempl.target
+    ├── FirstPersonMovementTemplEditor.target
+    ├── tbb12.dll
+    ├── tbbmalloc.dll
+    ├── UnrealEditor-FirstPersonMovementTempl.dll
+    ├── UnrealEditor-FirstPersonMovementTempl.pdb
+    ├── UnrealEditor.modules
+    ├── D3D12/x64/
+    │   ├── D3D12Core.dll
+    │   └── d3d12SDKLayers.dll
+    └── DML/x64/
+        └── DirectML.dll
+
+============================================================
+DerivedDataCache/  [GENERATED]
+============================================================
+DerivedDataCache/
+└── VT/
+    └── TEXTURE_7C16439390E24F1F9468894FB4D4BC55_VTCHUNK*
+        (5 virtual-texture cache chunks)
+
+============================================================
+Intermediate/  [GENERATED]
+============================================================
+Intermediate/
+├── Build/
+├── CachedAssetRegistry/
+├── PipInstall/
+├── ReimportCache/
+├── Sandboxes/
+├── ShaderAutogen/
+├── Source/
+├── Source_disabled/
+├── Staging/
+├── CachedAssetRegistryDiscovery.bin
+└── TargetInfo.json
+
+============================================================
+Saved/  [GENERATED]
+============================================================
+Saved/
+├── Autosaves/
+├── Collections/
+├── Config/
+├── Cooked/
+├── Crashes/
+├── Logs/
+├── MaterialStats/
+├── MCPRecordings/
+├── MCPSessions/
+├── Screenshots/
+├── SemanticSearch/
+├── ShaderDebugInfo/
+├── Shaders/
+├── SourceControl/
+├── StagedBuilds/
+├── Temp/
+├── UE_MCP/
+├── UE_MCP_Bridge/
+├── UnrealBuildTool/
+├── bp_player_eg.json
+├── bp_player_eg2.json
+├── WB_Intro5F24265649CDF33832C7D599234FF588.tmp
+├── wb_pause_eg.json
+├── wb_pause_eg2.json
+├── _mcp_doctor.txt
+├── _mcp_elev_panel.png
+├── _t1.txt
+└── _t2.txt
+
+============================================================
+Build/  [GENERATED — packaged builds]
+============================================================
+Build/
+├── Windows/
+│   ├── FirstPersonMovementTempl.exe
+│   ├── Manifest_DebugFiles_Win64.txt
+│   ├── Manifest_NonUFSFiles_Win64.txt
+│   ├── Manifest_UFSFiles_Win64.txt
+│   ├── NOTICES.txt
+│   ├── Engine/
+│   │   ├── Binaries/ThirdParty/...
+│   │   ├── Config/StagedBuild_FirstPersonMovementTempl.ini
+│   │   ├── Content/Renderer|Slate|SlateDebug/...
+│   │   ├── Extras/GPUDumpViewer|Redist/...
+│   │   ├── Plugins/NNE/NNERuntimeORT/...
+│   │   └── Saved/Config/Windows/Manifest.ini
+│   ├── FileOpenOrder/
+│   │   ├── CookerOpenOrder.log
+│   │   └── EditorOpenOrder.log
+│   └── FirstPersonMovementTempl/
+│       ├── Binaries/Win64/...
+│       └── Content/Paks/
+│           ├── FirstPersonMovementTempl-Windows.pak
+│           ├── FirstPersonMovementTempl-Windows.ucas
+│           ├── FirstPersonMovementTempl-Windows.utoc
+│           ├── global.ucas
+│           └── global.utoc
+└── Test/
+    └── Windows/        (same layout as Build/Windows + Saved/Crashes + Saved/Logs)
+
+============================================================
+node_modules/  [VENDOR — Node.js]
+============================================================
+node_modules/           (~935 packages, ~9352 files)
+├── .bin/
+├── @anthropic-ai/
+├── @babel/
+├── @dagrejs/
+├── @db-lyon/
+├── @hono/
+├── @modelcontextprotocol/
+├── @stablelib/
+├── express/
+├── hono/
+├── isomorphic-git/
+├── jose/
+├── ue-mcp/
+├── ws/
+├── zod/
+├── zod-to-json-schema/
+└── ... (other transitive packages)
+
+============================================================
+.vs/  [GENERATED — Visual Studio]
+============================================================
+.vs/
+└── (Visual Studio solution/user cache, ~36 files, ~1.2 GB)
+
+============================================================
+SUMMARY COUNTS
+============================================================
+.ai                 : 14 dirs, 1000 files, ~36 MB
+Plugins             : 51 files, ~450 MB
+Documents           : 47 files
+Config              : 6 files
+Source_Audio        : 6 files
+Source_disabled     : 5 files
+tools               : 2 files
+Binaries            : 14 files, ~658 MB
+Build               : 118 files, ~2127 MB
+DerivedDataCache    : 5 files, ~1.6 MB
+Intermediate        : 155 files, ~912 MB
+node_modules        : 9352 files, ~69 MB
+Saved               : 669 files, ~1937 MB
+.vs                 : 36 files, ~1242 MB
+Content             : 7716 files, ~1001 MB  [EXCLUDED]
+
+============================================================
+END
+============================================================
