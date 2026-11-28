@@ -1,0 +1,3 @@
+# binaries live in Releases, not in git (GitHub 100MB per-file limit)
+*.zip
+*.apk
